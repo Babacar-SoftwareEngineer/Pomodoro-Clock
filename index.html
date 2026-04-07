@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="pomodoro-card">
+            <div class="mode-switch">
+                <button class="mode-btn active">Focus</button>
+                <button class="mode-btn">Short break</button>
+                <button class="mode-btn">Long break</button>
+            </div>
+
+            <div class="timer-ring">
+                <div class="timer-ring__inner">
+                    <div class="timer-display">
+                        <span class="timer-value">25:00</span>
+                        <span class="timer-label">FOCUS TIME</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-indicators">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            <div class="control-row">
+                <button class="icon-btn">⟲</button>
+                <button class="play-btn">▶</button>
+                <button class="icon-btn">⏭</button>
+            </div>
+
+            <div class="settings-panel">
+                <div class="setting-row">
+                    <span class="setting-name">Focus duration</span>
+                    <div class="setting-controls">
+                        <button class="setting-action">−</button>
+                        <span class="setting-value">25</span>
+                        <button class="setting-action">+</button>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <span class="setting-name">Short break</span>
+                    <div class="setting-controls">
+                        <button class="setting-action">−</button>
+                        <span class="setting-value">5</span>
+                        <button class="setting-action">+</button>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <span class="setting-name">Long break</span>
+                    <div class="setting-controls">
+                        <button class="setting-action">−</button>
+                        <span class="setting-value">10</span>
+                        <button class="setting-action">+</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

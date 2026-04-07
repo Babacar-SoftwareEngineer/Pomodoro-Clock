@@ -1,0 +1,238 @@
+:root {
+  color-scheme: dark;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0f1220;
+  color: #f3f5ff;
+  --bg-primary: #14172c;
+  --bg-secondary: #1f2643;
+  --border: rgba(255, 255, 255, 0.12);
+  --text-muted: #9ea2b8;
+  --accent: #ff6b69;
+  --accent-soft: rgba(255, 107, 105, 0.16);
+  --button-bg: rgba(255, 255, 255, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at top, rgba(81, 97, 255, 0.12), transparent 25%),
+    linear-gradient(180deg, #0d101e 0%, #0c0f1d 100%);
+  color: var(--text-color, #f3f5ff);
+}
+
+button {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.pomodoro-card {
+  width: min(100%, 420px);
+  background: rgba(17, 20, 36, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 36px;
+  padding: 28px;
+  box-shadow: 0 32px 100px rgba(4, 9, 27, 0.45);
+}
+
+.mode-switch {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.mode-btn {
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: #d7d9f4;
+  background: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.mode-btn:hover,
+.mode-btn.active {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.timer-ring {
+  display: grid;
+  place-items: center;
+  width: 320px;
+  height: 320px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.04), transparent 42%),
+    linear-gradient(135deg, rgba(255, 107, 105, 0.16), transparent 35%);
+  position: relative;
+}
+
+.timer-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 180deg, #ff6b69 0%, rgba(255, 107, 105, 0.18) 60%, rgba(255, 107, 105, 0.05) 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 18px), black calc(100% - 18px));
+}
+
+.timer-ring__inner {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.06), #11141f 50%);
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.timer-display {
+  text-align: center;
+}
+
+.timer-value {
+  display: block;
+  font-size: clamp(3.2rem, 5vw, 5.4rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.timer-label {
+  display: block;
+  margin-top: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.24em;
+  font-size: 0.85rem;
+}
+
+.progress-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dot.active {
+  background: #d8d9ff;
+}
+
+.control-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.icon-btn,
+.setting-action {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f3f5ff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.icon-btn:hover,
+.setting-action:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.play-btn {
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #ff7c78 0%, #ff5250 100%);
+  color: #fff;
+  font-size: 1.8rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 18px 40px rgba(255, 83, 80, 0.28);
+}
+
+.settings-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.setting-name {
+  color: #c2c6dc;
+  font-size: 0.95rem;
+}
+
+.setting-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.setting-value {
+  min-width: 30px;
+  text-align: center;
+  font-weight: 600;
+  color: #f7f8ff;
+}
+
+@media (max-width: 420px) {
+  .timer-ring {
+    width: 100%;
+    height: 100%;
+  }
+
+  .timer-ring__inner {
+    width: 220px;
+    height: 220px;
+  }
+
+  .control-row {
+    gap: 12px;
+  }
+
+  .icon-btn,
+  .setting-action {
+    width: 48px;
+    height: 48px;
+  }
+
+  .play-btn {
+    width: 72px;
+    height: 72px;
+  }
+}
